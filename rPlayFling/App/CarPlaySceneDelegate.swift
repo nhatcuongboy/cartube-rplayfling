@@ -19,12 +19,9 @@ class CarPlaySceneDelegate: NSObject, CPTemplateApplicationSceneDelegate {
 
     func templateApplicationScene(
         _ templateApplicationScene: CPTemplateApplicationScene,
-        didDisconnect interfaceController: CPInterfaceController
+        didDisconnectInterfaceController interfaceController: CPInterfaceController
     ) {
-        carPlayController?.stop()
-        carPlayController = nil
-        self.interfaceController = nil
-        AppLogger.shared.log("CarPlay disconnected")
+        handleDisconnect()
     }
 
     // MARK: - CarPlay window for video
@@ -41,6 +38,21 @@ class CarPlaySceneDelegate: NSObject, CPTemplateApplicationSceneDelegate {
         carPlayController?.carWindow = window
         carPlayController?.start()
         AppLogger.shared.log("CarPlay connected (window)")
+    }
+
+    func templateApplicationScene(
+        _ templateApplicationScene: CPTemplateApplicationScene,
+        didDisconnect interfaceController: CPInterfaceController,
+        from window: CPWindow
+    ) {
+        handleDisconnect()
+    }
+
+    private func handleDisconnect() {
+        carPlayController?.stop()
+        carPlayController = nil
+        interfaceController = nil
+        AppLogger.shared.log("CarPlay disconnected")
     }
 }
 

@@ -1,13 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!--
-  Entitlements for iPhone / TestFlight builds. Only list keys that the App Store
-  profile (CarTube_Lite2) actually contains, or Xcode Archive fails.
-  When Apple's grant is added to the profile, add here:
-    com.apple.developer.carplay-driving-task   (CarPlay Driving Task - approved)
-    com.apple.developer.networking.multicast   (after the multicast request is approved)
+  Entitlements for iPhone / TestFlight builds. Only list keys that the provisioning
+  profile (CarTube_Lite3 for TestFlight) actually contains, or signing fails.
+  CarPlay Driving Task is approved: enable it on App ID com.cartube.vmlite and
+  regenerate the profile. Add later, once granted:
+    com.apple.developer.networking.multicast
   The Simulator uses CarTube.entitlements, which has all keys of the original app.
 -->
 <plist version="1.0">
-<dict/>
+<dict>
+	<key>com.apple.developer.carplay-driving-task</key>
+	<true/>
+</dict>
 </plist>

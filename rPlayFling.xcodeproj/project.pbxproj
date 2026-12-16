@@ -47,12 +47,10 @@
 		AA0095 /* AppLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0195 /* AppLogger.swift */; };
 		AA0096 /* LogFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0196 /* LogFile.swift */; };
 		AA0097 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA0197 /* Assets.xcassets */; };
-		CC7701 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = CC7702 /* PrivacyInfo.xcprivacy */; };
 		AA00A0 /* DrivingDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA01A0 /* DrivingDetector.swift */; };
 		AA00A1 /* CarTubeLicense.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA01A1 /* CarTubeLicense.swift */; };
 		AA00A2 /* CarTubeLoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA01A2 /* CarTubeLoginView.swift */; };
 		AA0200 /* SampleHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0300 /* SampleHandler.swift */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
-		AA0201 /* BroadcastExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AA0301 /* BroadcastExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		AA0210 /* CarPlay.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA0310 /* CarPlay.framework */; };
 		AA0211 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA0311 /* AVFoundation.framework */; };
 		AA0212 /* AVKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA0312 /* AVKit.framework */; };
@@ -63,17 +61,8 @@
 		AA0217 /* MediaPlayer.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA0317 /* MediaPlayer.framework */; };
 		AA0218 /* Network.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA0318 /* Network.framework */; };
 		AA0220 /* ReplayKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA0320 /* ReplayKit.framework */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		CC7701 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = CC7702 /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
-
-/* Begin PBXContainerItemProxy section */
-		AA0400 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = AAAAAA00 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = AABB0001;
-			remoteInfo = BroadcastExtension;
-		};
-/* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
 		AA0500 /* Embed Foundation Extensions */ = {
@@ -129,7 +118,6 @@
 		AA0195 /* AppLogger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLogger.swift; sourceTree = "<group>"; };
 		AA0196 /* LogFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogFile.swift; sourceTree = "<group>"; };
 		AA0197 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		CC7702 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		AA0198 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		AA01A0 /* DrivingDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrivingDetector.swift; sourceTree = "<group>"; };
 		AA01A1 /* CarTubeLicense.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarTubeLicense.swift; sourceTree = "<group>"; };
@@ -149,6 +137,7 @@
 		AA0319 /* ReplayKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ReplayKit.framework; path = System/Library/Frameworks/ReplayKit.framework; sourceTree = SDKROOT; };
 		AA0320 /* ReplayKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ReplayKit.framework; path = System/Library/Frameworks/ReplayKit.framework; sourceTree = SDKROOT; };
 		AABB0002 /* CarTube.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CarTube.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CC7702 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -560,35 +549,27 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
-/* Begin PBXTargetDependency section */
-		AABB0050 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = AABB0001 /* BroadcastExtension */;
-			targetProxy = AA0400 /* PBXContainerItemProxy */;
-		};
-/* End PBXTargetDependency section */
-
 /* Begin XCBuildConfiguration section */
 		AABB0060 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = rPlayFling/Resources/CarTube.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = "rPlayFling/Resources/CarTube-Device.entitlements";
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = NR2N74D46N;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
-				CODE_SIGN_ENTITLEMENTS = rPlayFling/Resources/CarTube.entitlements;
-				"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = "rPlayFling/Resources/CarTube-Device.entitlements";
 				INFOPLIST_FILE = rPlayFling/Resources/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 2.4;
+				MARKETING_VERSION = 2.5;
 				PRODUCT_BUNDLE_IDENTIFIER = com.cartube.vmlite;
 				PRODUCT_NAME = CarTube;
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -603,23 +584,23 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_IDENTITY = "Apple Distribution";
-				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_ENTITLEMENTS = rPlayFling/Resources/CarTube.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = "rPlayFling/Resources/CarTube-Device.entitlements";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = NR2N74D46N;
 				GENERATE_INFOPLIST_FILE = NO;
-				CODE_SIGN_ENTITLEMENTS = rPlayFling/Resources/CarTube.entitlements;
-				"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = "rPlayFling/Resources/CarTube-Device.entitlements";
 				INFOPLIST_FILE = rPlayFling/Resources/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 2.4;
+				MARKETING_VERSION = 2.5;
 				PRODUCT_BUNDLE_IDENTIFIER = com.cartube.vmlite;
 				PRODUCT_NAME = CarTube;
-				PROVISIONING_PROFILE_SPECIFIER = CarTube_Lite3;
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";

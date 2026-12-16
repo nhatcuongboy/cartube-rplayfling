@@ -16,7 +16,7 @@ class CarPlayController: NSObject {
     var carWindow: CPWindow?
 
     private var rootTemplate: CPTabBarTemplate?
-    private var browserTab: CPInformationTemplate?
+    private var browserTab: CPListTemplate?
     private var castTab: CPListTemplate?
     private var channelsTab: CPListTemplate?
     private var settingsTab: CPListTemplate?
@@ -73,20 +73,17 @@ class CarPlayController: NSObject {
         rootTemplate?.delegate = self
     }
 
-    private func buildBrowserTemplate() -> CPInformationTemplate {
-        let template = CPInformationTemplate(
-            title: "CarTube",
-            layout: .leading,
-            items: [
-                CPInformationItem(title: "Trình duyệt", detail: "Mở và xem trên iPhone"),
-                CPInformationItem(title: "Phát lên TV", detail: "Chọn thiết bị ở tab Cast, rồi chọn kênh ở tab Channels"),
-            ],
-            actions: [
-                CPTextButton(title: "Mở trình duyệt", textStyle: .confirm) { [weak self] _ in
-                    self?.openBrowser()
-                }
-            ]
-        )
+    /// A CPTabBarTemplate only accepts list and grid templates here; anything else
+    /// (such as CPInformationTemplate) throws as soon as CarPlay connects.
+    private func buildBrowserTemplate() -> CPListTemplate {
+        let open = CPListItem(text: "Mở trình duyệt", detailText: "Mở và xem trên iPhone", image: UIImage(systemName: "safari"))
+        open.handler = { [weak self] _, completion in
+            self?.openBrowser()
+            completion()
+        }
+        let castHint = CPListItem(text: "Phát lên TV", detailText: "Chọn TV ở tab Cast, rồi chọn kênh ở Channels", image: UIImage(systemName: "play.tv"))
+        castHint.handler = { _, completion in completion() }
+        let template = CPListTemplate(title: "CarTube", sections: [CPListSection(items: [open, castHint])])
         template.tabTitle = "Browse"
         template.tabImage = UIImage(systemName: "globe")
         return template
@@ -200,7 +197,8 @@ class CarPlayController: NSObject {
     }
 
     private func showAlert(_ title: String, subtitle: String? = nil) {
-        let text = subtitle.map { "\(title)\n\($0)" } ?? title
+        // CPAlertTemplate drops line breaks, so join with a visible separator.
+        let text = subtitle.map { "\(title) – \($0)" } ?? title
         let ok = CPAlertAction(title: "OK", style: .default) { [weak self] _ in
             self?.interfaceController.dismissTemplate(animated: true, completion: nil)
         }
